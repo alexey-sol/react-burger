@@ -4,6 +4,10 @@ import { Navigate, useLocation } from 'react-router-dom';
 
 import type { FC } from 'react';
 
+type LocationState = {
+  from?: { pathname: string };
+};
+
 type ProtectedRouteProps = {
   component?: React.ReactNode;
   onlyUnAuth?: boolean;
@@ -15,16 +19,16 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({
 }) => {
   const isAuthChecked = useAppSelector(selectIsAuthChecked);
   const user = useAppSelector(selectUser);
+
   const location = useLocation();
+  const state = location.state as LocationState | null;
 
   if (!isAuthChecked) {
     return null;
   }
 
   if (onlyUnAuth && user) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const { from } = location.state ?? { from: { pathname: '/' } };
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    const from = state?.from ?? { pathname: '/' };
     return <Navigate to={from} replace />;
   }
 

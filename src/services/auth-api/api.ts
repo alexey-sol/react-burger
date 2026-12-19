@@ -13,7 +13,7 @@ import type {
   UpdateUserResponse,
   UpdateUserRequest,
 } from './types';
-import type { BaseQueryApi } from '@reduxjs/toolkit/query';
+import type { BaseQueryFn } from '@reduxjs/toolkit/query';
 
 const refreshToken = async (): Promise<RefreshTokenResponse> => {
   const refreshData = await request<RefreshTokenResponse>(`${BASE_URL}/api/auth/token`, {
@@ -26,11 +26,10 @@ const refreshToken = async (): Promise<RefreshTokenResponse> => {
   return refreshData;
 };
 
-const baseQueryWithRefresh = async (
-  args: RequestExtraOptions,
-  _api: BaseQueryApi,
-  _extraOptions: unknown
-  // eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+const baseQueryWithRefresh: BaseQueryFn<RequestExtraOptions, unknown, unknown> = async (
+  args,
+  _api,
+  _extraOptions
 ) => {
   try {
     const { body, url, method = 'GET', ...rest } = args;
