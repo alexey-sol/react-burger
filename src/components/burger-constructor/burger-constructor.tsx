@@ -186,8 +186,9 @@ export const BurgerConstructor: React.FC = () => {
         <Button
           disabled={disableOrderButton}
           htmlType="button"
-          // eslint-disable-next-line @typescript-eslint/no-misused-promises
-          onClick={submitOrder}
+          onClick={() => {
+            void submitOrder();
+          }}
           size="medium"
           type="primary"
         >
