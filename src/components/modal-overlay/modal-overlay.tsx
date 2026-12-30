@@ -4,6 +4,6 @@ type IModalOverlayProps = {
   onClose: () => void;
 };
 
-export const ModalOverlay = ({ onClose }: IModalOverlayProps) => {
+export const ModalOverlay = ({ onClose }: IModalOverlayProps): React.JSX.Element => {
   return <div className={styles.modal_overlay} onClick={onClose} />;
 };

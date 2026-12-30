@@ -21,6 +21,10 @@ import { ProtectedRoute } from '../protected-route';
 
 import styles from './app.module.css';
 
+type LocationState = {
+  backgroundLocation?: string;
+};
+
 export const App = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
 
@@ -29,14 +33,14 @@ export const App = (): React.JSX.Element => {
   }, [dispatch]);
 
   const location = useLocation();
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  const backgroundLocation = location.state?.backgroundLocation as string;
+  const state = location.state as LocationState | null;
+  const backgroundLocation = state?.backgroundLocation;
 
   return (
     <div className={styles.app}>
       <AppHeader />
 
-      <Routes location={backgroundLocation || location}>
+      <Routes location={backgroundLocation ?? location}>
         <Route path="/" element={<Navigate to="/home" />} />
         <Route path="/home" element={<Home />} />
         <Route path="/ingredients/:id" element={<IngredientDetails />} />
