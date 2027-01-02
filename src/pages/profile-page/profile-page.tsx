@@ -1,15 +1,20 @@
 import { useAppSelector } from '@/app/store/hooks';
+import { OrderCard } from '@/components/order-card/order-card';
 import { PageLayout } from '@/components/page-layout/page-layout';
 import { useLogoutMutation, useUpdateUserMutation } from '@/services/auth-api/api';
+import { useGetUserFeedQuery } from '@/services/feed-api/api';
 import { selectUser } from '@/services/user/selectors';
 import { setUser } from '@/services/user/slice';
+import { getFeedData } from '@/utils/helpers';
 import { useForm } from '@/utils/hooks/use-form';
 import { useToggle } from '@/utils/hooks/use-toggle';
-import { Button, Input } from '@krgaa/react-developer-burger-ui-components';
+import { Button, Input, Preloader } from '@krgaa/react-developer-burger-ui-components';
+import { skipToken } from '@reduxjs/toolkit/query';
 import { clsx } from 'clsx';
-import { useEffect } from 'react';
+import Cookies from 'js-cookie';
+import { useEffect, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
-import { NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import type { UpdateUserRequest } from '@/services/auth-api/types';
 
@@ -121,14 +126,54 @@ export const ProfileSettingsPage = (): React.JSX.Element => {
 };
 
 export const ProfileOrderPage = (): React.JSX.Element => {
-  return <div>Страница в разработке</div>;
+  const location = useLocation();
+  const accessToken = Cookies.get('accessToken')?.replace('Bearer ', '');
+
+  const { data: feedData } = useGetUserFeedQuery(accessToken ?? skipToken);
+  const { isLoading, isError, data } = getFeedData(feedData);
+
+  const orders = useMemo(() => {
+    const reversedOrders = [...data.orders];
+    reversedOrders.reverse();
+    return reversedOrders;
+  }, [data.orders]);
+
+  return (
+    <div className="pb-5">
+      {isLoading && <Preloader />}
+      {!isLoading && isError && (
+        <p className="text text_type_main-medium">Что-то пошло не так</p>
+      )}
+      {!isLoading && !isError && (
+        <ul className={clsx(styles.orderList, 'custom-scroll')}>
+          {orders.length ? (
+            orders.map((item) => (
+              <li key={item._id}>
+                <Link
+                  className={styles.link}
+                  to={`${item._id}`}
+                  state={{ backgroundLocation: location }}
+                >
+                  <OrderCard key={item._id} item={item} showStatus />
+                </Link>
+              </li>
+            ))
+          ) : (
+            <li>
+              <p className="text text_type_main-medium">Пусто</p>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
 };
 
 export const ProfilePage = (): React.JSX.Element => {
   const [logout] = useLogoutMutation();
 
   return (
-    <PageLayout>
+    <PageLayout className="pt-30 pr-30 pl-30">
       <div className={styles.content}>
         <div>
           <ul className={styles.menu}>
@@ -167,10 +212,10 @@ export const ProfilePage = (): React.JSX.Element => {
                 }}
                 to=""
               >
-                {({ isActive }) => (
+                {() => (
                   <span
                     className={clsx('text text_type_main-medium', {
-                      text_color_inactive: !isActive,
+                      text_color_inactive: true,
                     })}
                   >
                     Выход

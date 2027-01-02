@@ -9,3 +9,18 @@ export type CreateOrderResponse = {
   };
   success: boolean;
 };
+
+export type Order = {
+  ingredients: string[];
+  _id: string;
+  status: 'created' | 'pending' | 'done';
+  name: string;
+  number: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type GetOrderByIdResponse = {
+  order: Order;
+  success: boolean;
+};

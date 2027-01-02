@@ -1,0 +1,12 @@
+.page {
+  width: 70%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  align-self: center;
+}

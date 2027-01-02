@@ -20,7 +20,7 @@ export const LoginPage = (): React.JSX.Element => {
   const passwordToggle = useToggle(true);
 
   return (
-    <PageLayout>
+    <PageLayout className="p-30">
       <div className={styles.form_wrapper}>
         <h2 className="text text_type_main-medium">Вход</h2>
 

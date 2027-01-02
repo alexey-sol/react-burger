@@ -1,0 +1,57 @@
+.orderCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background-color: var(--background);
+  border-radius: 32px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ingredientImages {
+  display: flex;
+}
+
+.imageContainer {
+  position: relative;
+  margin-left: -8px;
+  padding: 3px;
+  background-color: var(--background-alt);
+  border: 2px solid #4c4cff;
+  border-radius: 50%;
+}
+
+.ingredientImage {
+  display: block;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lastVisible {
+  filter: brightness(0.6);
+}
+
+.hiddenIngredientsCount {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1rem;
+  cursor: default;
+}
+
+.highlightedOrder {
+  color: cyan;
+}

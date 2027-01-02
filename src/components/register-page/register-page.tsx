@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const RegisterPage = (): React.JSX.Element => {
   return (
-    <PageLayout>
+    <PageLayout className="p-30">
       <div>
         <h2 className="text text_type_main-medium">Регистрация</h2>
       </div>

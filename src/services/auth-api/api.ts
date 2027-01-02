@@ -1,3 +1,4 @@
+import { refreshToken } from '@/utils/api';
 import { BASE_URL } from '@/utils/const';
 import { ApiError, request } from '@/utils/request';
 import { createApi } from '@reduxjs/toolkit/query/react';
@@ -6,7 +7,6 @@ import Cookies from 'js-cookie';
 import type {
   LoginRequest,
   AuthResponse,
-  RefreshTokenResponse,
   RegisterRequest,
   RequestExtraOptions,
   GetUserResponse,
@@ -14,17 +14,6 @@ import type {
   UpdateUserRequest,
 } from './types';
 import type { BaseQueryFn } from '@reduxjs/toolkit/query';
-
-const refreshToken = async (): Promise<RefreshTokenResponse> => {
-  const refreshData = await request<RefreshTokenResponse>(`${BASE_URL}/api/auth/token`, {
-    body: JSON.stringify({ token: localStorage.getItem('refreshToken') }),
-  });
-
-  Cookies.set('accessToken', refreshData.accessToken);
-  localStorage.setItem('refreshToken', refreshData.refreshToken);
-
-  return refreshData;
-};
 
 const baseQueryWithRefresh: BaseQueryFn<RequestExtraOptions, unknown, unknown> = async (
   args,

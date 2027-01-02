@@ -1,4 +1,7 @@
 import { useAppDispatch } from '@/app/store/hooks';
+import { FeedOrderModal } from '@/pages/feed-order-modal/feed-order-modal';
+import { FeedOrderPage } from '@/pages/feed-order-page/feed-order-page';
+import { FeedPage } from '@/pages/feed-page/feed-page';
 import { ForgotPasswordPage } from '@/pages/forgot-password-page/forgot-password-page';
 import { Home } from '@/pages/home/home';
 import { IngredientDetailsModal } from '@/pages/ingredient-details-modal/ingredient-details-modal';
@@ -62,15 +65,26 @@ export const App = (): React.JSX.Element => {
         />
         <Route path="/profile" element={<ProtectedRoute component={<ProfilePage />} />}>
           <Route index element={<ProfileSettingsPage />} />
-          <Route path="orders" element={<ProfileOrderPage />} />
+          <Route path="orders">
+            <Route index element={<ProfileOrderPage />} />
+          </Route>
         </Route>
-        <Route path="/feed" element={<div>Лента заказов в разработке</div>} />
+        <Route
+          path="profile/orders/:id"
+          element={<ProtectedRoute component={<FeedOrderPage />} />}
+        />
+        <Route path="/feed">
+          <Route index element={<FeedPage />} />
+          <Route path=":id" element={<FeedOrderPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       {backgroundLocation && (
         <Routes>
           <Route path="/ingredients/:id" element={<IngredientDetailsModal />} />
+          <Route path="/feed/:id" element={<FeedOrderModal />} />
+          <Route path="/profile/orders/:id" element={<FeedOrderModal />} />
         </Routes>
       )}
     </div>
