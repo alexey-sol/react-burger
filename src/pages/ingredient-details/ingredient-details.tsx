@@ -15,7 +15,7 @@ export const IngredientDetails = (): React.JSX.Element => {
   const ingredient = id ? ingredients.find((i) => id === i._id) : undefined;
 
   return (
-    <PageLayout>
+    <PageLayout className="p-30">
       {isLoading && <Preloader />}
       {!isLoading && ingredient && (
         <IngredientDetailsComponent ingredient={ingredient} />

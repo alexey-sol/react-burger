@@ -19,7 +19,7 @@ export const ForgotPasswordPage = (): React.JSX.Element => {
   const { values, handleChange } = useForm(INITIAL_VALUES);
 
   return (
-    <PageLayout>
+    <PageLayout className="p-30">
       <div className={styles.form_wrapper}>
         <h2 className="text text_type_main-medium">Восстановление пароля</h2>
 

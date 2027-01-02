@@ -1,0 +1,58 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  height: 100%;
+}
+
+.container {
+  display: flex;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.detailedOrders {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 600px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.feed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.statuses {
+  display: flex;
+  gap: 220px;
+
+  ul {
+    display: flex;
+    flex-flow: column wrap;
+    max-height: 300px;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-top: 4px;
+    margin-right: 50px;
+    list-style-type: none;
+  }
+}
+
+.highlightedOrder {
+  color: cyan;
+}
+
+.link {
+  color: unset;
+  text-decoration: none;
+}

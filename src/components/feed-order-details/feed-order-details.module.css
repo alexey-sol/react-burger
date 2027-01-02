@@ -1,0 +1,57 @@
+.feerOrderDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding-top: 20px;
+}
+
+.ingredientList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  padding-right: 20px;
+  overflow-y: auto;
+}
+
+.ingredient {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: none;
+
+  .ingredientDescription {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ingredientImage {
+    display: block;
+    width: 60px;
+    height: 60px;
+    padding: 4px;
+    border: 2px solid #4c4cff;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.highlightedOrder {
+  color: cyan;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
